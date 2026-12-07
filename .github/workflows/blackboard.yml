@@ -1,0 +1,58 @@
+name: Blackboard Recognition
+on:
+  workflow_dispatch:
+    inputs:
+      course:
+        description: Course ID (empty uses configured courses)
+        type: string
+        required: false
+      lecture:
+        description: Lecture ID (empty uses newest released recording)
+        type: string
+        required: false
+      start:
+        description: Start position in original recording, in seconds
+        type: string
+        default: '0'
+      duration:
+        description: Clip duration in seconds (0 for rest of lecture)
+        type: string
+        default: '60'
+      interval:
+        description: Seconds between board samples
+        type: string
+        default: '20'
+      camera:
+        description: Optional published classroom camera key
+        type: string
+        required: false
+      roi:
+        description: Optional board rectangle (left,top,right,bottom on a 0..1000 scale)
+        type: string
+        required: false
+      model:
+        description: ModelScope image-capable model
+        type: string
+        default: Qwen/Qwen3-VL-8B-Instruct
+permissions:
+  contents: read
+jobs:
+  recognize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Recognize board and speech
+        uses: Jaric-zhang/Fudan_iCourse_Blackboard@377fbab98ad32b9d2aba0462c35f0640c3728b0c
+        with:
+          stuid: ${{ secrets.STUID }}
+          password: ${{ secrets.UISPSW }}
+          totp: ${{ secrets.UIS_TOTP_SECRET }}
+          vision_key: ${{ secrets.DASHSCOPE_API_KEY }}
+          courses: ${{ inputs.course || secrets.COURSE_IDS }}
+          lecture: ${{ inputs.lecture }}
+          start: ${{ inputs.start }}
+          seconds: ${{ inputs.duration }}
+          interval: ${{ inputs.interval }}
+          camera: ${{ inputs.camera }}
+          roi: ${{ inputs.roi }}
+          model: ${{ inputs.model }}
