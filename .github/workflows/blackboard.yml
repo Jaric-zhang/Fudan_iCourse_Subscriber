@@ -42,7 +42,7 @@ jobs:
     timeout-minutes: 360
     steps:
       - name: Recognize board and speech
-        uses: Jaric-zhang/Fudan_iCourse_Blackboard@c0a6057ad2ca53a4b12cbdb4b7205b7689d527dc
+        uses: Jaric-zhang/Fudan_iCourse_Blackboard@dc6827043742832517b40424984af6a08226b988
         with:
           stuid: ${{ secrets.STUID }}
           password: ${{ secrets.UISPSW }}
